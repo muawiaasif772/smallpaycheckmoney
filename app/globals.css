@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #effaf3;
+  --color-brand-100: #d8f3e1;
+  --color-brand-200: #b3e6c6;
+  --color-brand-500: #2f9e5b;
+  --color-brand-600: #217f47;
+  --color-brand-700: #1b653a;
+  --color-brand-900: #123f26;
+  --color-ink: #1c2420;
+  --color-muted: #5b6760;
+  --color-cream: #fbf8f1;
+  --color-sun: #f4b740;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.prose-money h2 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-brand-900);
+}
+.prose-money h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-money p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  color: #2b3530;
+}
+.prose-money ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+}
+.prose-money ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+}
+.prose-money li {
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+}
+.prose-money a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.4;
+}
