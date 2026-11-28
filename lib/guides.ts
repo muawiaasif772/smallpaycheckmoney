@@ -168,6 +168,135 @@ export const GUIDES: Guide[] = [
       { href: "/budget/how-to-budget-3000-a-month/", label: "Example budget on $3,000 a month" },
     ],
   },
+  {
+    slug: "stop-living-paycheck-to-paycheck",
+    title: "How to Stop Living Paycheck to Paycheck (7 Steps)",
+    description:
+      "A realistic 7-step plan to stop running out of money before payday, built for small and average incomes — no extreme frugality required.",
+    tag: "Budget",
+    minutes: 7,
+    intro:
+      "Living paycheck to paycheck means every dollar is gone before the next one arrives, so one surprise bill becomes a crisis. It's extremely common, and it isn't only about income — people on decent salaries live this way too. The way out is a small buffer and a plan that runs on autopilot.",
+    sections: [
+      {
+        h: "1. Find your real monthly number",
+        p: ["Add up what actually lands in your account each month — not your salary. If you're paid every two weeks, use two paychecks as your monthly number and treat the third-paycheck months as a bonus."],
+      },
+      {
+        h: "2. List your fixed bills by due date",
+        p: ["Write every bill with its amount and due date. Many people run short not because they earn too little, but because three big bills hit the week before payday. Ask providers to move due dates so they line up with your paychecks."],
+      },
+      {
+        h: "3. Track one week of spending",
+        p: ["For seven days, write down everything you spend. Most people find one or two leaks — delivery fees, forgotten subscriptions, convenience-store stops — that add up to $100–$300 a month."],
+      },
+      {
+        h: "4. Build a one-week buffer",
+        p: ["Your first goal isn't three months of savings — it's being one week ahead. Save until you have one week of spending sitting in checking. That alone stops the overdraft-and-fees cycle."],
+      },
+      {
+        h: "5. Automate a small savings transfer",
+        p: ["Set a transfer for the day after payday, even $10–$25. Automatic beats willpower every time. Grow it to a $500 emergency fund, then $1,000."],
+      },
+      {
+        h: "6. Stop the debt treadmill",
+        p: ["Stop adding to credit cards, then pick one debt to pay off faster using the snowball or avalanche method. Every payment you finish is money freed for the next step."],
+      },
+      {
+        h: "7. Give every raise a job",
+        p: ["When your pay goes up, send at least half of the increase to savings or debt before you get used to spending it. This is how people actually get ahead on an ordinary income."],
+      },
+    ],
+    action: "Today, list your bills by due date and see if any can be moved to just after payday. Then set up one automatic transfer, however small.",
+    related: [
+      { href: "/guides/emergency-fund-start-at-500/", label: "Start an emergency fund at $500" },
+      { href: "/calculators/50-30-20-budget-calculator/", label: "50/30/20 calculator" },
+    ],
+  },
+  {
+    slug: "sinking-funds-explained",
+    title: "Sinking Funds Explained: Stop Surprise Bills Wrecking Your Budget",
+    description:
+      "What a sinking fund is, which ones to start first, and how to work out the monthly amount — with a simple example on a small paycheck.",
+    tag: "Save",
+    minutes: 5,
+    intro:
+      "Most budgets fail on the costs that don't come every month: car repairs, birthdays, the holidays, annual subscriptions, school trips. A sinking fund fixes that by saving a little every month for a cost you know is coming.",
+    sections: [
+      {
+        h: "Sinking fund vs emergency fund",
+        p: [
+          "An emergency fund is for things you can't predict. A sinking fund is for things you can — you just don't know the exact week. Car tyres will wear out. Christmas comes every December. Saving for those separately means your emergency fund stays untouched for real emergencies.",
+        ],
+      },
+      {
+        h: "How to work out the monthly amount",
+        p: ["Estimate the yearly cost and divide by 12."],
+        list: [
+          "Holidays & gifts: $600 a year → $50 a month",
+          "Car maintenance: $720 a year → $60 a month",
+          "Annual subscriptions & renewals: $240 a year → $20 a month",
+        ],
+      },
+      {
+        h: "Which to start first",
+        p: [
+          "Start with the one that hurt you most last year. For most people that's car repairs or the holidays. One sinking fund done well beats six that are never funded.",
+          "Use your bank's savings 'pots' or 'buckets' if it has them, and name each one so the money has a clear job.",
+        ],
+      },
+    ],
+    action: "Look at last year's bank statements, find the three biggest non-monthly costs, and set up a sinking fund for the biggest one this payday.",
+    related: [
+      { href: "/budget/how-to-budget-3500-a-month/", label: "Sinking funds in a single-parent budget" },
+      { href: "/calculators/savings-goal-calculator/", label: "Savings goal calculator" },
+    ],
+  },
+  {
+    slug: "is-40000-a-year-a-good-salary",
+    title: "Is $40,000 a Year a Good Salary? (Monthly, Hourly & Budget)",
+    description:
+      "$40,000 a year is about $19.23 an hour and $3,333 a month before tax. See take-home pay, what it covers, and a budget that still saves.",
+    tag: "Budget",
+    minutes: 5,
+    intro:
+      "Whether $40,000 is a good salary depends on where you live and who you support. For one person in a low or mid-cost area, it covers the basics with room to save. For a family or in an expensive city, it's tight. Here's the math.",
+    sections: [
+      {
+        h: "$40,000 a year broken down",
+        p: ["Before tax, $40,000 a year is:"],
+        list: [
+          "$3,333 a month",
+          "$1,538 per biweekly paycheck",
+          "$769 a week",
+          "About $19.23 an hour at 40 hours a week",
+        ],
+      },
+      {
+        h: "Take-home pay on $40k",
+        p: [
+          "After federal income tax, Social Security, Medicare and any state income tax, many single filers take home somewhere around $2,750–$2,900 a month. States with no income tax land toward the top of that range. Check your own pay stub, and use our hourly calculator with your tax rate.",
+        ],
+      },
+      {
+        h: "What a $40k budget looks like",
+        p: [
+          "On about $2,850 a month, a typical plan might be rent around $1,000–$1,100, transport $300–$400, groceries $350, and $250–$350 a month to savings. See our full $20-an-hour example budget for every line item.",
+        ],
+      },
+      {
+        h: "So is it good?",
+        p: [
+          "It's a solid starting salary and a livable one for a single person in most of the US. The bigger question is what you do with it: keep housing near a third of take-home, avoid a large car payment, and save automatically, and $40k can build real security.",
+        ],
+      },
+    ],
+    action: "Put your real take-home pay into the 50/30/20 calculator and see whether your rent fits under 35% of it.",
+    related: [
+      { href: "/budget/how-to-budget-20-an-hour/", label: "Budget on $20 an hour (~$41,600 a year)" },
+      { href: "/calculators/hourly-to-monthly-calculator/", label: "Hourly to monthly calculator" },
+    ],
+  },
 ];
 
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);

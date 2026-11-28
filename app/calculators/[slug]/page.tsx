@@ -6,6 +6,8 @@ import {
   CreditCardCalculator,
   HourlyCalculator,
   SavingsGoalCalculator,
+  RentCalculator,
+  UkTakeHomeCalculator,
 } from "@/components/calculators";
 import { Breadcrumbs, FaqList, JsonLd, Note, faqSchema } from "@/components/ui";
 import { CALCS, type CalcSlug } from "@/lib/calcs";
@@ -103,6 +105,52 @@ const CONTENT: Record<CalcSlug, Content> = {
     related: [
       { href: "/budget/how-to-budget-2500-a-month/", label: "Budget for about $17–18 an hour" },
       { href: "/budget/how-to-budget-3000-a-month/", label: "Budget for about $21–22 an hour" },
+    ],
+  },
+  "uk-take-home-pay-calculator": {
+    metaTitle: "UK Take-Home Pay Calculator 2026/27 (Salary After Tax)",
+    intro: "Enter your annual salary to see your monthly and weekly take-home pay after Income Tax, National Insurance and pension, using 2026/27 rates.",
+    widget: <UkTakeHomeCalculator />,
+    how: [
+      { h: "How UK take-home pay is worked out (2026/27)", p: [
+        "Most people get a tax-free Personal Allowance of £12,570. Income above that is taxed at 20% up to £50,270 (the basic rate band), then 40% above that. Income Tax bands are different in Scotland.",
+        "Employees also pay National Insurance: 8% on earnings between £12,570 and £50,270, and 2% above £50,270.",
+        "Pension contributions reduce take-home pay, but your employer usually adds money too. This calculator uses a simplified pension calculation; your payslip may differ slightly.",
+      ]},
+      { h: "Quick examples", p: [
+        "£25,000 a year → about £1,793 a month. £30,000 → about £2,093 a month. Full-time National Living Wage (£12.71 × 37.5 hours) → about £1,780 a month. All before pension and student loan.",
+      ]},
+    ],
+    faqs: [
+      { q: "What is the Personal Allowance for 2026/27?", a: "£12,570 for most people. It's frozen at this level for several years." },
+      { q: "Does this include student loan repayments?", a: "No. If you repay a student loan, your take-home will be a little lower above your plan's repayment threshold." },
+      { q: "Does it work for Scotland?", a: "Not exactly. Scotland has its own Income Tax bands, so take-home is slightly different. National Insurance is the same across the UK." },
+    ],
+    related: [
+      { href: "/budget/how-to-budget-25000-a-year-uk/", label: "Budget on £25,000 a year" },
+      { href: "/budget/budget-on-uk-minimum-wage/", label: "Budget on UK minimum wage" },
+    ],
+  },
+  "rent-affordability-calculator": {
+    metaTitle: "How Much Rent Can I Afford? (Free Rent Calculator)",
+    intro: "Enter your monthly take-home pay and debt payments to see a comfortable rent, a stretch limit and a safe maximum.",
+    widget: <RentCalculator />,
+    how: [
+      { h: "The 30% rule and its limits", p: [
+        "A common guideline is to keep rent at or below 30% of your income. On a small paycheck that's often unrealistic, so we also show a 40% stretch limit — doable, but only if wants are trimmed and transport is cheap.",
+        "Debt matters too. If car and card payments are high, the safe rent is lower. We cap rent plus debt payments at half your take-home pay.",
+      ]},
+      { h: "Don't forget the extras", p: [
+        "Utilities, internet, renters insurance, parking and moving costs can add $150–$300 a month on top of rent. Compare the total cost of each place, not just the rent.",
+      ]},
+    ],
+    faqs: [
+      { q: "Should I use gross or take-home pay?", a: "This calculator uses take-home pay, which gives a more realistic answer. Many landlords check gross income instead, often asking for about 2.5–3× the rent." },
+      { q: "How much rent can I afford on $3,000 a month?", a: "About $900 comfortably (30%), up to around $1,200 as a stretch if your other costs are low." },
+    ],
+    related: [
+      { href: "/budget/how-to-budget-3000-a-month/", label: "Budget on $3,000 a month" },
+      { href: "/calculators/50-30-20-budget-calculator/", label: "50/30/20 calculator" },
     ],
   },
 };

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BudgetCalculator } from "@/components/calculators";
 import { Card } from "@/components/ui";
-import { BUDGETS } from "@/lib/budgets";
+import { ukBudgets, usBudgets } from "@/lib/budgets";
 import { CALCS } from "@/lib/calcs";
 import { GUIDES } from "@/lib/guides";
 import { money } from "@/lib/site";
@@ -22,7 +22,7 @@ export default function Home() {
               Make a small paycheck <span className="text-brand-500">go further.</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-              Real budgets for real paychecks — $2,000, $3,000, $4,000 a month. Plug in your numbers, see the plan, and
+              Real budgets for real paychecks — $2,000 a month, $15 an hour, UK minimum wage, £30k. Plug in your numbers, see the plan, and
               take one small step today.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -69,18 +69,23 @@ export default function Home() {
           </div>
           <Link href="/budget/" className="hidden font-bold text-brand-600 md:block">See all →</Link>
         </div>
-        <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-5">
-          {BUDGETS.map((b) => (
-            <Link
-              key={b.slug}
-              href={`/budget/${b.slug}/`}
-              className="rounded-2xl border border-black/5 bg-white p-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
-            >
-              <p className="text-2xl font-extrabold text-brand-700">{money(b.amount)}</p>
-              <p className="text-sm text-muted">a month</p>
-            </Link>
-          ))}
-        </div>
+        {[["🇺🇸 US", usBudgets()], ["🇬🇧 UK", ukBudgets()]].map(([label, list]) => (
+          <div key={label as string} className="mt-6">
+            <p className="mb-3 text-sm font-bold uppercase tracking-wider text-muted">{label as string}</p>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7">
+              {(list as ReturnType<typeof usBudgets>).map((b) => (
+                <Link
+                  key={b.slug}
+                  href={`/budget/${b.slug}/`}
+                  className="rounded-2xl border border-black/5 bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
+                >
+                  <p className="text-lg font-extrabold text-brand-700">{b.label ?? money(b.amount, 0, b.currency ?? "USD")}</p>
+                  <p className="text-xs text-muted">{b.label ? "budget" : "a month"}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* Calculator */}
@@ -93,7 +98,7 @@ export default function Home() {
       {/* Calculators */}
       <section className="mx-auto max-w-6xl px-4 py-12">
         <h2 className="text-3xl font-extrabold text-brand-900">Free money calculators</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-4">
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
           {CALCS.map((c) => (
             <Card key={c.slug} href={`/calculators/${c.slug}/`} title={c.title} text={c.short} tag={c.tag} />
           ))}
@@ -123,7 +128,7 @@ export default function Home() {
       {/* Guides */}
       <section className="mx-auto max-w-6xl px-4 py-12">
         <h2 className="text-3xl font-extrabold text-brand-900">Plain-English guides</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-4">
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
           {GUIDES.map((g) => (
             <Card key={g.slug} href={`/guides/${g.slug}/`} title={g.title} text={g.description} tag={`${g.tag} · ${g.minutes} min`} />
           ))}

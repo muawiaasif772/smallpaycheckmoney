@@ -62,11 +62,15 @@ export function Footer() {
             <li><Link href="/calculators/savings-goal-calculator/">Savings Goal Calculator</Link></li>
             <li><Link href="/calculators/credit-card-payoff-calculator/">Credit Card Payoff</Link></li>
             <li><Link href="/calculators/hourly-to-monthly-calculator/">Hourly to Monthly</Link></li>
+            <li><Link href="/calculators/uk-take-home-pay-calculator/">UK Take-Home Pay</Link></li>
+            <li><Link href="/calculators/rent-affordability-calculator/">Rent Affordability</Link></li>
           </ul>
         </div>
         <div>
           <p className="mb-3 text-sm font-bold uppercase tracking-wider text-white">Site</p>
           <ul className="space-y-2 text-sm">
+            <li><Link href="/budget/">Budgets by Paycheck</Link></li>
+            <li><Link href="/guides/">Guides</Link></li>
             <li><Link href="/about/">About</Link></li>
             <li><Link href="/disclaimer/">Disclaimer</Link></li>
             <li><Link href="/privacy/">Privacy Policy</Link></li>
@@ -81,8 +85,19 @@ export function Footer() {
 }
 
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ href: "/", label: "Home" }, ...items].map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.label,
+      ...(it.href ? { item: SITE.url + it.href } : {}),
+    })),
+  };
   return (
     <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted">
+      <JsonLd data={schema} />
       <Link href="/" className="hover:text-brand-600">Home</Link>
       {items.map((it) => (
         <span key={it.label}>
@@ -180,7 +195,9 @@ export function articleSchema(opts: { title: string; description: string; path: 
     description: opts.description,
     url: SITE.url + opts.path,
     dateModified: SITE.updated,
-    author: { "@type": "Organization", name: SITE.name, url: SITE.url + "/about/" },
-    publisher: { "@type": "Organization", name: SITE.name },
+    datePublished: SITE.updated,
+    author: { "@type": "Person", name: "Muawia Asif", url: SITE.url + "/about/" },
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    image: SITE.url + "/og.png",
   };
 }

@@ -23,6 +23,18 @@ export const CALCS = [
     short: "Turn your hourly wage into monthly, weekly and per-paycheck take-home.",
     tag: "Income",
   },
+  {
+    slug: "uk-take-home-pay-calculator",
+    title: "UK Take-Home Pay Calculator 2026/27",
+    short: "Your salary after Income Tax, National Insurance and pension — per month and per week.",
+    tag: "UK",
+  },
+  {
+    slug: "rent-affordability-calculator",
+    title: "How Much Rent Can I Afford?",
+    short: "A comfortable rent, a stretch limit and a debt-aware maximum from your take-home pay.",
+    tag: "Housing",
+  },
 ] as const;
 
 export type CalcSlug = (typeof CALCS)[number]["slug"];

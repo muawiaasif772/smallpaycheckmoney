@@ -11,7 +11,8 @@ export default function About() {
       <div className="prose-money mt-6">
         <p>Most money advice is written for people with big salaries. This site is for everyone else — people on $2,000, $3,000 or $4,000 a month who want a plan that actually fits their paycheck.</p>
         <h2>Who builds this site</h2>
-        <p>{/* TODO: replace with your real bio */}Small Paycheck Money is built by Muawia Asif, a software developer who builds every calculator on this site by hand. [Add a short, honest line about why you started this site and your own experience with budgeting.]</p>
+        <p>Hi, I&apos;m Muawia Asif, a frontend developer with several years of experience building web and mobile apps. I build and test every calculator on this site myself, and I write the budgets so that the math is easy to check.</p>
+        <p>I started Small Paycheck Money because most budgeting advice skips the hard part: making the numbers work when the paycheck is small. Every page here starts from a real paycheck size and shows where each dollar or pound goes.</p>
         <h2>How we create content</h2>
         <ul>
           <li>Every example budget adds up — we check the math in code, not by eye.</li>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { money } from "@/lib/site";
+import { money as fmt, type Currency } from "@/lib/site";
+
+const money = (n: number, d = 0) => fmt(n, d);
 
 function Field({
   label,
@@ -61,7 +63,9 @@ function Stat({ label, value, sub, strong }: { label: string; value: string; sub
 }
 
 /* ---------- 50/30/20 ---------- */
-export function BudgetCalculator({ initial = 3000 }: { initial?: number }) {
+export function BudgetCalculator({ initial = 3000, currency = "USD" }: { initial?: number; currency?: Currency }) {
+  const money = (n: number, d = 0) => fmt(n, d, currency);
+  const sym = currency === "GBP" ? "£" : "$";
   const [pay, setPay] = useState(initial);
   const p = Math.max(pay || 0, 0);
   const rows = [
@@ -96,7 +100,7 @@ export function BudgetCalculator({ initial = 3000 }: { initial?: number }) {
         </div>
       }
     >
-      <Field label="Monthly take-home pay" prefix="$" value={pay} onChange={setPay} step={50}
+      <Field label="Monthly take-home pay" prefix={sym} value={pay} onChange={setPay} step={50}
         hint="Use what actually lands in your bank account after tax, not your salary." />
       <p className="text-sm leading-relaxed text-muted">
         If your rent alone is more than half your pay, the 50% won&apos;t fit — that&apos;s normal on a small
@@ -227,6 +231,75 @@ export function HourlyCalculator({ initial = 17 }: { initial?: number }) {
       <Field label="Hours per week" value={hours} onChange={setHours} />
       <Field label="Tax & deductions (estimate)" suffix="%" value={tax} onChange={setTax}
         hint="Varies by state and benefits. Check a real pay stub to get your own number." />
+    </Shell>
+  );
+}
+
+/* ---------- UK take-home (England, Wales, NI) ---------- */
+export function ukTakeHome(gross: number, pensionPct = 0) {
+  const PA = 12570, BASIC = 37700, UEL = 50270;
+  const pension = Math.max(gross, 0) * (pensionPct / 100);
+  const taxable = Math.max(gross - pension - PA, 0);
+  const tax = Math.min(taxable, BASIC) * 0.2 + Math.max(taxable - BASIC, 0) * 0.4;
+  const ni = Math.max(Math.min(gross, UEL) - PA, 0) * 0.08 + Math.max(gross - UEL, 0) * 0.02;
+  return { tax, ni, pension, net: gross - tax - ni - pension };
+}
+
+export function UkTakeHomeCalculator() {
+  const gbp = (n: number, d = 0) => fmt(n, d, "GBP");
+  const [salary, setSalary] = useState(25000);
+  const [pension, setPension] = useState(5);
+  const g = Math.max(salary || 0, 0);
+  const r = ukTakeHome(g, pension || 0);
+  return (
+    <Shell
+      result={
+        <div className="space-y-3">
+          <Stat strong label="Take-home per month" value={gbp(r.net / 12)} sub={`${gbp(r.net)} a year`} />
+          <div className="grid grid-cols-2 gap-3">
+            <Stat label="Income Tax" value={gbp(r.tax / 12)} sub="per month" />
+            <Stat label="National Insurance" value={gbp(r.ni / 12)} sub="per month" />
+            <Stat label="Pension" value={gbp(r.pension / 12)} sub="per month" />
+            <Stat label="Per week" value={gbp(r.net / 52)} sub="take-home" />
+          </div>
+          <p className="text-xs text-muted">
+            2026/27 rates for England, Wales &amp; Northern Ireland, standard 1257L tax code, no student loan. Scotland has
+            different income tax bands.
+          </p>
+        </div>
+      }
+    >
+      <Field label="Annual salary (before tax)" prefix="£" value={salary} onChange={setSalary} step={500} />
+      <Field label="Your pension contribution" suffix="%" value={pension} onChange={setPension} step={1}
+        hint="Simplified: taken from your whole salary before tax. Set 0 if you're not in a workplace pension." />
+    </Shell>
+  );
+}
+
+/* ---------- Rent affordability ---------- */
+export function RentCalculator() {
+  const [pay, setPay] = useState(3000);
+  const [debts, setDebts] = useState(150);
+  const p = Math.max(pay || 0, 0);
+  const comfy = p * 0.3;
+  const stretch = p * 0.4;
+  const afterDebt = Math.max(p * 0.5 - (debts || 0), 0);
+  return (
+    <Shell
+      result={
+        <div className="space-y-3">
+          <Stat strong label="Comfortable rent (30%)" value={money(comfy)} sub="Leaves room to save every month" />
+          <div className="grid grid-cols-2 gap-3">
+            <Stat label="Stretch limit (40%)" value={money(stretch)} sub="Tight — cut wants to make it work" />
+            <Stat label="Max with your debts" value={money(Math.min(afterDebt, stretch))} sub="Rent + debt payments ≤ 50% of pay" />
+          </div>
+          <p className="text-xs text-muted">Add utilities, renters insurance and parking on top of rent when you compare places.</p>
+        </div>
+      }
+    >
+      <Field label="Monthly take-home pay" prefix="$" value={pay} onChange={setPay} step={50} />
+      <Field label="Monthly debt payments" prefix="$" value={debts} onChange={setDebts} step={10}
+        hint="Car loan, credit card minimums, student loans." />
     </Shell>
   );
 }

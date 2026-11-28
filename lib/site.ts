@@ -6,7 +6,7 @@ export const SITE = {
   tagline: "Budgeting that works on a normal paycheck",
   description:
     "Free calculators and plain-English money guides for people on a small or average paycheck. Real numbers, small steps, no get-rich-quick hype.",
-  updated: "2026-11-27",
+  updated: "2026-11-28",
 };
 
 export const NAV = [
@@ -16,11 +16,13 @@ export const NAV = [
   { href: "/about/", label: "About" },
 ];
 
-export const money = (n: number, digits = 0) =>
+export type Currency = "USD" | "GBP";
+
+export const money = (n: number, digits = 0, currency: Currency = "USD") =>
   Number.isFinite(n)
-    ? n.toLocaleString("en-US", {
+    ? n.toLocaleString(currency === "GBP" ? "en-GB" : "en-US", {
         style: "currency",
-        currency: "USD",
+        currency,
         minimumFractionDigits: digits,
         maximumFractionDigits: digits,
       })

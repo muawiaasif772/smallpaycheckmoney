@@ -1,8 +1,15 @@
 export type BudgetLine = { cat: string; amount: number; group: "need" | "want" | "save"; note: string };
 
+import type { Currency } from "@/lib/site";
+
 export type BudgetPage = {
   slug: string;
   amount: number;
+  /** Defaults to USD / US */
+  currency?: Currency;
+  region?: "US" | "UK";
+  /** Short label for chips, e.g. "$15 an hour" */
+  label?: string;
   title: string;
   description: string;
   hourly: string;
@@ -212,7 +219,7 @@ export const BUDGETS: BudgetPage[] = [
   {
     slug: "how-to-budget-3500-a-month",
     amount: 3500,
-    title: "How to Budget $3,500 a Month (Couple or Single Example)",
+    title: "How to Budget $3,500 a Month (Single Parent Example)",
     description:
       "A $3,500-a-month budget example for a single parent with one child, including childcare, a sinking fund, and a realistic savings target.",
     hourly: "about $25/hour full-time before tax",
@@ -337,6 +344,393 @@ export const BUDGETS: BudgetPage[] = [
       { q: "What hourly wage is $4,000 a month after tax?", a: "Roughly $28–30 an hour full-time before tax, depending on your state and deductions." },
     ],
   },
+  {
+    slug: "how-to-budget-15-an-hour",
+    amount: 2150,
+    label: "$15 an hour",
+    title: "How to Budget on $15 an Hour (Full-Time Example)",
+    description:
+      "What $15 an hour really pays per month after tax, plus a full example budget that covers rent, food and a $75-a-month savings habit.",
+    hourly: "about $15/hour, 40 hours a week, after an estimated 17% for tax and deductions",
+    person: {
+      name: "Ana",
+      situation: "works full-time as a cashier at $15 an hour, rents a room in a shared house and drives a 12-year-old car",
+    },
+    lines: [
+      { cat: "Room in shared house", amount: 720, group: "need", note: "Utilities included" },
+      { cat: "Phone (prepaid)", amount: 25, group: "need", note: "" },
+      { cat: "Groceries", amount: 300, group: "need", note: "Cooks big batches with housemates" },
+      { cat: "Car insurance", amount: 105, group: "need", note: "Liability only on an older car" },
+      { cat: "Gas", amount: 110, group: "need", note: "" },
+      { cat: "Minimum debt payment", amount: 50, group: "need", note: "Small credit card balance" },
+      { cat: "Personal & household", amount: 60, group: "need", note: "" },
+      { cat: "Eating out & fun", amount: 100, group: "want", note: "" },
+      { cat: "Streaming", amount: 10, group: "want", note: "One service" },
+      { cat: "Clothes & extras", amount: 40, group: "want", note: "" },
+      { cat: "Emergency fund", amount: 75, group: "save", note: "Auto-transfer every payday" },
+      { cat: "Car repair fund", amount: 60, group: "save", note: "Old car = expect repairs" },
+    ],
+    intro: [
+      "At $15 an hour and 40 hours a week, you earn $31,200 a year before tax — about $2,600 a month. After federal tax, Social Security, Medicare and any state tax, many people take home roughly $2,100–$2,250. This example uses $2,150.",
+      "That's enough to live on in many parts of the US, but only if housing stays cheap. Here's a month that works, with every line shown.",
+    ],
+    sections: [
+      {
+        h: "The math: $15 an hour per month",
+        p: [
+          "$15 × 40 hours × 52 weeks = $31,200 a year, or $2,600 a month before tax. Paid every two weeks, that's $1,200 per paycheck before tax and roughly $990 after. If you work fewer hours, use the hourly to monthly calculator to get your own number.",
+          "Because two months a year have three biweekly paydays, some people budget on two paychecks a month and treat the extra checks as a bonus for savings.",
+        ],
+      },
+      {
+        h: "Why renting a room changes everything",
+        p: [
+          "On $2,150 a month, a $1,200 studio would take more than half your pay. Ana pays $720 for a room with utilities included, which keeps housing at about a third of her take-home. That single choice is what leaves room for savings.",
+        ],
+      },
+      {
+        h: "Small savings, real protection",
+        p: [
+          "In Ana's month, needs are $1,370 (64%), wants $150 (7%) and savings $135 (6%), with $495 left over. She leaves the leftover in checking until she's sure the plan holds, then moves most of it into her emergency fund. Saving $75 automatically plus some of the leftover reaches $1,000 in well under a year.",
+        ],
+      },
+    ],
+    tips: [
+      "Ask about overtime or a second short shift — at $15 an hour, 5 extra hours a week is about $300 a month before tax.",
+      "Use the three-paycheck months to jump-start savings.",
+      "Keep an older car running instead of taking a car payment.",
+      "Check if your employer offers a retirement match — it's free money even on small contributions.",
+    ],
+    faqs: [
+      { q: "How much is $15 an hour a month after taxes?", a: "Full-time, it's $2,600 a month before tax. After typical deductions most people take home about $2,100–$2,250, depending on their state and benefits." },
+      { q: "Can you live on $15 an hour?", a: "One person can in many lower-cost areas, especially with shared housing. It's very hard alone in high-rent cities or with dependents." },
+      { q: "How much rent can I afford on $15 an hour?", a: "Using the 30% guideline on about $2,150 take-home, around $650. Many people pay up to $800 by sharing utilities and keeping transport costs low." },
+    ],
+  },
+  {
+    slug: "how-to-budget-20-an-hour",
+    amount: 2850,
+    label: "$20 an hour",
+    title: "How to Budget on $20 an Hour (Monthly Breakdown)",
+    description:
+      "$20 an hour is $41,600 a year. See the monthly take-home, a realistic budget with a 1-bedroom apartment, and how to save $300 a month.",
+    hourly: "about $20/hour, 40 hours a week, after an estimated 18% for tax and deductions",
+    person: {
+      name: "Jordan",
+      situation: "is a medical assistant earning $20 an hour, renting a 1-bedroom alone and paying off a small car loan",
+    },
+    lines: [
+      { cat: "Rent (1-bedroom)", amount: 1050, group: "need", note: "" },
+      { cat: "Utilities & internet", amount: 140, group: "need", note: "" },
+      { cat: "Phone", amount: 35, group: "need", note: "" },
+      { cat: "Groceries", amount: 340, group: "need", note: "" },
+      { cat: "Car payment", amount: 210, group: "need", note: "" },
+      { cat: "Car insurance & gas", amount: 210, group: "need", note: "" },
+      { cat: "Personal & household", amount: 70, group: "need", note: "" },
+      { cat: "Eating out & fun", amount: 180, group: "want", note: "" },
+      { cat: "Subscriptions", amount: 25, group: "want", note: "" },
+      { cat: "Hobbies & clothes", amount: 80, group: "want", note: "" },
+      { cat: "Emergency fund", amount: 200, group: "save", note: "" },
+      { cat: "Retirement", amount: 100, group: "save", note: "Enough to get the employer match" },
+      { cat: "Irregular costs", amount: 60, group: "save", note: "" },
+    ],
+    intro: [
+      "$20 an hour full-time is $41,600 a year, or about $3,467 a month before tax. After typical deductions, take-home often lands around $2,800–$2,900. This example uses $2,850.",
+      "This is the point where living alone becomes realistic in many cities — as long as the car and rent don't both get expensive at the same time.",
+    ],
+    sections: [
+      {
+        h: "$20 an hour: yearly, monthly, weekly",
+        p: [
+          "Before tax: $41,600 a year, $3,467 a month, $800 a week, or $1,600 per biweekly paycheck. After an estimated 18% for tax and deductions: about $34,100 a year, $2,850 a month and $656 a week.",
+        ],
+      },
+      {
+        h: "Jordan's split",
+        p: [
+          "Needs come to $2,055 (72%), wants $285 (10%) and savings $360 (13%), leaving $150 as a buffer. Rent at 37% of take-home is the biggest pressure point; the car payment ending in two years is the plan's built-in raise.",
+        ],
+      },
+      {
+        h: "Get the match first",
+        p: [
+          "If your employer matches retirement contributions, contributing enough to get the full match is usually the best return available. Jordan puts in $100 a month, which unlocks the match, before adding more to anything else.",
+        ],
+      },
+    ],
+    tips: [
+      "When the car loan ends, send that $210 straight to savings.",
+      "Ask HR exactly how the retirement match works — many people leave it unclaimed.",
+      "Keep rent under about $1,100 on this income if you live alone.",
+      "Budget on two paychecks a month; save the extra ones.",
+    ],
+    faqs: [
+      { q: "How much is $20 an hour a year?", a: "$41,600 a year before tax at 40 hours a week, 52 weeks a year." },
+      { q: "How much is $20 an hour per month after taxes?", a: "About $3,467 a month before tax, and roughly $2,800–$2,900 after typical deductions, depending on your state and benefits." },
+      { q: "Is $20 an hour good pay?", a: "It's a livable wage for one person in much of the US, with room to save 10–15%. In high-cost cities it usually means roommates or a long commute." },
+    ],
+  },
+  {
+    slug: "budget-on-uk-minimum-wage",
+    amount: 1780,
+    currency: "GBP",
+    region: "UK",
+    label: "UK minimum wage",
+    title: "How to Budget on UK Minimum Wage (2026/27)",
+    description:
+      "The National Living Wage is £12.71 an hour from April 2026. See the monthly take-home after tax and NI, and a realistic budget that still saves.",
+    hourly: "£12.71/hour for 37.5 hours a week after Income Tax and National Insurance, before any pension",
+    person: {
+      name: "Ellie",
+      situation: "works 37.5 hours a week on the National Living Wage in a care home, rents a room in a shared house and gets the bus",
+    },
+    lines: [
+      { cat: "Room in shared house", amount: 620, group: "need", note: "Bills included except council tax" },
+      { cat: "Council tax (share)", amount: 45, group: "need", note: "Ask about the single person discount if you live alone" },
+      { cat: "Mobile (SIM-only)", amount: 10, group: "need", note: "" },
+      { cat: "Food shopping", amount: 220, group: "need", note: "About £50 a week, own-brand" },
+      { cat: "Bus pass", amount: 75, group: "need", note: "" },
+      { cat: "Personal & household", amount: 50, group: "need", note: "" },
+      { cat: "Minimum debt payment", amount: 40, group: "need", note: "Credit card" },
+      { cat: "Eating out & going out", amount: 90, group: "want", note: "" },
+      { cat: "Streaming", amount: 11, group: "want", note: "One service" },
+      { cat: "Clothes & extras", amount: 40, group: "want", note: "" },
+      { cat: "Emergency savings", amount: 100, group: "save", note: "Easy-access savings account" },
+      { cat: "Christmas & birthdays pot", amount: 40, group: "save", note: "" },
+    ],
+    intro: [
+      "From 1 April 2026, the National Living Wage for workers aged 21 and over is £12.71 an hour. Full-time at 37.5 hours a week, that's about £24,785 a year before tax.",
+      "After Income Tax and National Insurance, that works out at roughly £1,780 a month — less if you pay into a workplace pension. Here's a full month on that take-home, line by line.",
+    ],
+    sections: [
+      {
+        h: "Minimum wage take-home: the 2026/27 numbers",
+        p: [
+          "£12.71 × 37.5 hours × 52 weeks ≈ £24,785 a year. The first £12,570 is your Personal Allowance. On the rest you pay about £2,443 Income Tax (20%) and about £977 National Insurance (8%), leaving around £21,364 a year, or £1,780 a month.",
+          "If you're auto-enrolled into a workplace pension, a small percentage comes off too, so check your payslip. If you work 40 hours a week instead, take-home is about £1,880 a month. Scotland's income tax bands are different, so the numbers there change slightly.",
+          "Under-21s are paid at different minimum rates: £10.85 an hour for 18–20 year olds and £8.00 for under-18s and first-year apprentices.",
+        ],
+      },
+      {
+        h: "Making £1,780 a month work",
+        p: [
+          "In Ellie's month, needs come to £1,060 (60%), wants £141 (8%) and savings £140 (8%), leaving about £439 as a buffer for weeks with fewer shifts. A room with bills included is what makes this budget calm — renting a one-bed alone would swallow most of it outside the cheapest areas.",
+        ],
+      },
+      {
+        h: "Check what support you can claim",
+        p: [
+          "Depending on your hours, rent and circumstances, you may be entitled to Universal Credit or a council tax reduction even while working full-time. Use an official benefits calculator linked from GOV.UK to check — it takes about 15 minutes and many people miss money they're owed.",
+        ],
+      },
+    ],
+    tips: [
+      "Check your payslip every month: your employer must pay at least the correct minimum rate for your age.",
+      "Look for a room with bills included — it makes the budget much more predictable.",
+      "Switch to a SIM-only phone deal when your contract ends.",
+      "Put £25 a week into an easy-access savings account on payday.",
+    ],
+    faqs: [
+      { q: "What is the UK minimum wage in 2026?", a: "From 1 April 2026: £12.71 an hour for workers aged 21 and over (the National Living Wage), £10.85 for 18–20 year olds, and £8.00 for 16–17 year olds and apprentices in their first year." },
+      { q: "How much is minimum wage a month after tax?", a: "At £12.71 an hour for 37.5 hours a week, roughly £1,780 a month after Income Tax and National Insurance, before any pension contributions (England, Wales and Northern Ireland)." },
+      { q: "How much is minimum wage a year?", a: "About £24,785 a year before tax for 37.5 hours a week, or about £26,437 for 40 hours a week." },
+    ],
+  },
+  {
+    slug: "how-to-budget-25000-a-year-uk",
+    amount: 1793,
+    currency: "GBP",
+    region: "UK",
+    label: "£25,000 a year",
+    title: "How to Budget on £25,000 a Year (UK, 2026/27)",
+    description:
+      "£25,000 a year is about £1,793 a month after tax and NI. See a full UK budget example and how to save £150 a month on this salary.",
+    hourly: "a £25,000 salary after Income Tax and National Insurance, before any pension",
+    person: {
+      name: "Tom",
+      situation: "is a 24-year-old admin assistant in the Midlands who flat-shares with a friend and commutes by train",
+    },
+    lines: [
+      { cat: "Rent (half of 2-bed flat)", amount: 525, group: "need", note: "" },
+      { cat: "Council tax (half)", amount: 70, group: "need", note: "" },
+      { cat: "Energy (half)", amount: 60, group: "need", note: "Gas & electric" },
+      { cat: "Water & broadband (half)", amount: 40, group: "need", note: "" },
+      { cat: "Mobile (SIM-only)", amount: 12, group: "need", note: "" },
+      { cat: "Food shopping", amount: 200, group: "need", note: "" },
+      { cat: "Train season ticket", amount: 140, group: "need", note: "Railcard where eligible" },
+      { cat: "Personal & household", amount: 40, group: "need", note: "" },
+      { cat: "Eating out & pub", amount: 120, group: "want", note: "" },
+      { cat: "Gym", amount: 25, group: "want", note: "Budget gym chain" },
+      { cat: "Subscriptions", amount: 20, group: "want", note: "" },
+      { cat: "Clothes & extras", amount: 50, group: "want", note: "" },
+      { cat: "Emergency savings", amount: 150, group: "save", note: "" },
+      { cat: "Holiday pot", amount: 50, group: "save", note: "" },
+    ],
+    intro: [
+      "A £25,000 salary is close to full-time National Living Wage pay in 2026/27. After Income Tax (about £2,486) and National Insurance (about £994), your take-home is around £21,520 a year — roughly £1,793 a month, or £1,700-ish once a typical workplace pension comes off.",
+      "Here's how a flat-share budget on £25k looks in practice.",
+    ],
+    sections: [
+      {
+        h: "£25,000 after tax, step by step",
+        p: [
+          "Personal Allowance: the first £12,570 is tax-free. The remaining £12,430 is taxed at 20% (£2,486) and charged National Insurance at 8% (£994). That leaves £21,520 a year, £1,793 a month or about £414 a week. Our UK take-home calculator lets you add a pension percentage.",
+        ],
+      },
+      {
+        h: "Tom's split",
+        p: [
+          "Needs are £1,087 (61%), wants £215 (12%) and savings £200 (11%), with about £291 spare. Sharing a flat keeps housing, council tax and bills under 40% of take-home — the main reason this salary feels manageable.",
+        ],
+      },
+      {
+        h: "Saving on £25k",
+        p: [
+          "£150 a month into an easy-access savings account builds £1,800 in a year. Once that buffer is in place, a stocks and shares or Lifetime ISA may be worth looking at — check current rules on GOV.UK before opening one.",
+        ],
+      },
+    ],
+    tips: [
+      "Check if you qualify for a railcard — it can cut a third off many fares.",
+      "Split bills with an app so nobody fronts the full amount.",
+      "Don't opt out of your workplace pension without understanding what you'd lose from your employer.",
+      "Review energy and broadband deals when contracts end.",
+    ],
+    faqs: [
+      { q: "How much is £25,000 a year after tax per month?", a: "About £1,793 a month in 2026/27 (England, Wales and Northern Ireland), before pension contributions or student loan repayments." },
+      { q: "Is £25k a good salary in the UK?", a: "It's slightly below the typical full-time salary. It's workable for one person sharing accommodation, but tight living alone in London or the South East." },
+      { q: "How much rent can I afford on £25,000?", a: "A common guideline is around 30–35% of take-home: about £540–£630 a month including or excluding bills depending on the deal." },
+    ],
+  },
+  {
+    slug: "how-to-budget-30000-a-year-uk",
+    amount: 2093,
+    currency: "GBP",
+    region: "UK",
+    label: "£30,000 a year",
+    title: "How to Budget on £30,000 a Year (UK, 2026/27)",
+    description:
+      "£30,000 a year is about £2,093 a month after tax and NI. A realistic UK budget for living alone, plus how to save and invest on £30k.",
+    hourly: "a £30,000 salary after Income Tax and National Insurance, before any pension",
+    person: {
+      name: "Priya",
+      situation: "is a junior marketing executive in the North West who rents a one-bed flat alone and doesn't own a car",
+    },
+    lines: [
+      { cat: "Rent (1-bed flat)", amount: 750, group: "need", note: "" },
+      { cat: "Council tax", amount: 105, group: "need", note: "With 25% single person discount" },
+      { cat: "Energy", amount: 95, group: "need", note: "" },
+      { cat: "Water & broadband", amount: 65, group: "need", note: "" },
+      { cat: "Mobile", amount: 12, group: "need", note: "" },
+      { cat: "Food shopping", amount: 230, group: "need", note: "" },
+      { cat: "Transport", amount: 90, group: "need", note: "Bus & occasional train" },
+      { cat: "Contents insurance & personal", amount: 55, group: "need", note: "" },
+      { cat: "Eating out & social", amount: 150, group: "want", note: "" },
+      { cat: "Subscriptions & gym", amount: 45, group: "want", note: "" },
+      { cat: "Clothes & extras", amount: 60, group: "want", note: "" },
+      { cat: "Emergency savings", amount: 200, group: "save", note: "Until 3 months of bills" },
+      { cat: "ISA / investing", amount: 100, group: "save", note: "" },
+      { cat: "Holiday & gifts pot", amount: 60, group: "save", note: "" },
+    ],
+    intro: [
+      "On a £30,000 salary in 2026/27 you pay about £3,486 Income Tax and £1,394 National Insurance, leaving roughly £25,120 a year — about £2,093 a month before any pension.",
+      "That's enough to rent alone in much of the UK outside London. Here's a full month for someone doing exactly that.",
+    ],
+    sections: [
+      {
+        h: "£30k take-home in detail",
+        p: [
+          "£30,000 − £12,570 Personal Allowance = £17,430 taxable. 20% Income Tax is £3,486, and 8% National Insurance on the same band is £1,394. Take-home: £25,120 a year, £2,093 a month, about £483 a week. A 5% pension contribution would lower monthly take-home, but your employer adds to it too.",
+        ],
+      },
+      {
+        h: "Living alone on £30k",
+        p: [
+          "Priya's needs are £1,402 (67%), wants £255 (12%) and savings £360 (17%), with about £76 spare. Living alone costs more than sharing — rent plus council tax and bills is nearly half her pay — but having no car keeps the plan balanced.",
+          "If you live alone, make sure you claim the 25% single person council tax discount. Many people forget to apply.",
+        ],
+      },
+      {
+        h: "Next steps on £30k",
+        p: [
+          "Build an emergency fund of about three months of essential bills (around £4,000 here) in easy-access savings first. After that, regular investing through an ISA is a common next step — check the current allowance and rules on GOV.UK.",
+        ],
+      },
+    ],
+    tips: [
+      "Apply for the single person council tax discount if you live alone.",
+      "Pay yourself first: set standing orders for savings on payday.",
+      "Use a separate pot for annual costs like car tax, TV licence or insurance renewals.",
+      "Increase pension contributions by 1% with each pay rise — you'll barely notice.",
+    ],
+    faqs: [
+      { q: "How much is £30,000 a year after tax per month?", a: "About £2,093 a month in 2026/27 (England, Wales and Northern Ireland), before pension contributions or student loan repayments." },
+      { q: "Can you live alone on £30k in the UK?", a: "In most areas outside London and parts of the South East, yes — with a modest one-bed flat and no car payment." },
+      { q: "How much should I save on £30,000 a year?", a: "Aim for 10–20% of take-home (£200–£400 a month) once essentials are covered, plus your workplace pension." },
+    ],
+  },
+  {
+    slug: "living-on-2000-a-month-uk",
+    amount: 2000,
+    currency: "GBP",
+    region: "UK",
+    label: "£2,000 a month",
+    title: "Living on £2,000 a Month in the UK (Budget Example)",
+    description:
+      "What salary gives £2,000 a month take-home, and a realistic UK budget for a couple sharing costs or a single person outside London.",
+    hourly: "roughly a £28,400 salary after Income Tax and National Insurance, before any pension",
+    person: {
+      name: "Sam",
+      situation: "is a warehouse supervisor in Yorkshire who rents a small one-bed and runs an older car",
+    },
+    lines: [
+      { cat: "Rent (1-bed)", amount: 650, group: "need", note: "" },
+      { cat: "Council tax", amount: 100, group: "need", note: "Single person discount applied" },
+      { cat: "Energy", amount: 90, group: "need", note: "" },
+      { cat: "Water & broadband", amount: 60, group: "need", note: "" },
+      { cat: "Mobile", amount: 10, group: "need", note: "" },
+      { cat: "Food shopping", amount: 220, group: "need", note: "" },
+      { cat: "Car insurance & fuel", amount: 170, group: "need", note: "" },
+      { cat: "Personal & household", amount: 45, group: "need", note: "" },
+      { cat: "Eating out & social", amount: 120, group: "want", note: "" },
+      { cat: "Subscriptions", amount: 20, group: "want", note: "" },
+      { cat: "Hobbies & clothes", amount: 60, group: "want", note: "" },
+      { cat: "Emergency savings", amount: 150, group: "save", note: "" },
+      { cat: "Car costs pot", amount: 60, group: "save", note: "MOT, servicing, tyres" },
+      { cat: "Christmas & gifts", amount: 30, group: "save", note: "" },
+    ],
+    intro: [
+      "To take home £2,000 a month in 2026/27 you'd need a salary of roughly £28,400 (England, Wales and Northern Ireland), before pension contributions. That's £24,000 a year after tax.",
+      "£2,000 a month is workable for one person outside London. Here's a full month that includes running a car.",
+    ],
+    sections: [
+      {
+        h: "The split for £2,000",
+        p: [
+          "Sam's needs are £1,345 (67%), wants £200 (10%) and savings £240 (12%), with £215 left as a buffer. The car costs £170 a month plus a £60 pot for MOT and repairs — if you can manage without a car, this budget gets much more comfortable.",
+        ],
+      },
+      {
+        h: "Annual costs: the budget killers",
+        p: [
+          "MOT, servicing, car insurance renewals, Christmas and birthdays don't arrive every month, so they wreck budgets that only plan monthly. Sam saves a small amount each month into named pots so these costs are already covered when they arrive.",
+        ],
+      },
+    ],
+    tips: [
+      "Add up every annual cost and divide by 12 — then save that each month.",
+      "Shop around for car insurance three to four weeks before renewal.",
+      "Use your bank's savings pots and name each one.",
+      "If you share with a partner, split bills in proportion to income.",
+    ],
+    faqs: [
+      { q: "What salary is £2,000 a month after tax in the UK?", a: "Roughly £28,400 a year in 2026/27 (England, Wales and Northern Ireland), before pension contributions or student loan repayments." },
+      { q: "Is £2,000 a month enough to live on in the UK?", a: "For one person outside London, generally yes with a modest one-bed or shared home. It's tight in London once rent is paid." },
+    ],
+  },
 ];
 
 export const getBudget = (slug: string) => BUDGETS.find((b) => b.slug === slug);
+
+export const usBudgets = () => BUDGETS.filter((b) => (b.region ?? "US") === "US");
+export const ukBudgets = () => BUDGETS.filter((b) => b.region === "UK");
