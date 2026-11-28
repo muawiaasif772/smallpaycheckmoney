@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
-  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
-    : undefined,
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "rncmhh-jV7_ak3c0AmxZXXawE_jPkDjkj3SnRgPV2Iw",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
